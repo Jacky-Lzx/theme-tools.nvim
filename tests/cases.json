@@ -152,6 +152,25 @@
       "timeout": 90
     },
     {
+      "name": "icon_runtime",
+      "suite": "unit",
+      "command": [
+        "{nvim}",
+        "--headless",
+        "-u",
+        "NONE",
+        "-i",
+        "NONE",
+        "--noplugin",
+        "-l",
+        "tests/icon_runtime.lua"
+      ],
+      "files": [
+        "tests/icon_runtime.lua"
+      ],
+      "timeout": 60
+    },
+    {
       "name": "git_icons",
       "suite": "unit",
       "command": [

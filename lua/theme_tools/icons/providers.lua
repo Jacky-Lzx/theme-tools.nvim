@@ -17,10 +17,42 @@ M.sources = {
   },
 }
 
+local function prepend_runtime(path)
+  local raw, entries = vim.o.runtimepath, {}
+  if not raw:find("\\", 1, true) then
+    entries = vim.split(raw, ",", { plain = true })
+  else
+    -- Split escaped option entries while retaining their original spelling.
+    local start, i = 1, 1
+    while i <= #raw do
+      local char = raw:sub(i, i)
+      if char == "\\" then
+        i = i + 2
+      else
+        if char == "," then
+          entries[#entries + 1], start = raw:sub(start, i - 1), i + 1
+        end
+        i = i + 1
+      end
+    end
+    entries[#entries + 1] = raw:sub(start)
+  end
+  local encoded = vim.fn.escape(path, ",\\")
+  local ordered = { encoded }
+  for _, entry in ipairs(entries) do
+    if entry ~= encoded and entry ~= path and entry:gsub("\\(.)", "%1") ~= path then
+      ordered[#ordered + 1] = entry
+    end
+  end
+  local updated = table.concat(ordered, ",")
+  if updated ~= raw then
+    vim.o.runtimepath = updated
+  end
+end
+
 function M.load(name, path, opts)
   -- Prefer managed files for new loads; keep existing module references valid.
-  vim.opt.runtimepath:remove(path)
-  vim.opt.runtimepath:prepend(path)
+  prepend_runtime(path)
   local module = name == "mini" and "mini.icons" or "nvim-web-devicons"
   local provider = package.loaded[module]
   if not provider then
