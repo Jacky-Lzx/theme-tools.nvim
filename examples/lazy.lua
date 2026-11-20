@@ -20,6 +20,8 @@ return {
       themes = {
         "theme-tools-mocha",
         "theme-tools-dracula",
+        "theme-tools-gruvbox-dark",
+        "theme-tools-latte",
         "dracula",
         "catppuccin-latte",
         "catppuccin-frappe",

@@ -55,6 +55,8 @@ CONFIGURATION                                            *theme-tools-options*
     themes = {
       "theme-tools-mocha",         -- included independent personal theme
       "theme-tools-dracula",       -- included independent personal Dracula
+      "theme-tools-gruvbox-dark",  -- included medium-contrast Gruvbox
+      "theme-tools-latte",         -- included light Catppuccin Latte
       "dracula",
       "catppuccin-mocha",
       {
@@ -98,8 +100,7 @@ theme_tools.providers.dracula. Register "dracula" or "dracula-soft" and pass
 its upstream options through dracula={...}. Its source downloads to
 install.root/dracula/<commit> and initializes only when selected or explicitly
 installed. dracula=false disables this managed source. Choosing one managed
-theme does not initialize the other; independent Mocha and Dracula require
-neither provider.
+theme initializes only its own provider. The bundled themes load offline.
 
 theme-tools-mocha is an independent personal theme derived from Mocha with a
 fixed set of integrations, transparent backgrounds and personal highlight
@@ -132,6 +133,15 @@ colors. Edit lua/theme_tools/dracula/palette.lua and groups/*.lua, then run:
 Commit those sources and colors/theme-tools-dracula.lua together. Its lualine
 auto theme uses the local palette without upstream setup. See LICENSE.dracula.
 
+theme-tools-gruvbox-dark and theme-tools-latte are bundled Gruvbox Dark
+(medium contrast) and Catppuccin Latte themes. They start with opaque
+backgrounds and support the picker transparency toggle and lualine auto.
+Their editable palettes are in lua/theme_tools/gruvbox_dark/palette.lua and
+lua/theme_tools/latte/palette.lua. Regenerate them with:
+>
+  nvim --headless -u NONE -l scripts/build_nix_themes.lua
+<
+
 When Lazy and vim.loader are active, integration detection uses Lazy's
 existing plugin inventory plus native vim.pack packages. Catppuccin receives
 resolved integration options with its own auto-detection disabled for that
@@ -162,8 +172,9 @@ do not override the selection-tools layout. Border uses nvim_open_win() border
 syntax. The four explicit Catppuccin variants infer their light/dark
 background unless overridden. This prevents Catppuccin's remembered flavour
 from mistaking a later selection for a background-mode toggle after an
-independent theme was active. theme-tools-mocha, theme-tools-dracula, dracula
-and dracula-soft infer background="dark".
+independent theme was active. theme-tools-mocha, theme-tools-dracula,
+theme-tools-gruvbox-dark, dracula and dracula-soft infer background="dark".
+theme-tools-latte infers background="light".
 
 By default picker.group_by_background=true separates dark and light theme
 lists. The active theme's category opens first. Ctrl-G opens a category menu;
@@ -478,14 +489,14 @@ callback with the same ID. Callbacks must not switch themes recursively.
 Register during plugin setup and invalidate cached colors here, rather than
 resolving palettes during redraws.
 
-Mocha, loaded Catppuccin and loaded Dracula use adapters. Other themes derive
-colors from standard highlights with complete fallbacks. No inactive provider
-is loaded. Standard highlight overrides affect semantic roles. For manual
+Bundled themes and loaded Catppuccin and Dracula providers use adapters.
+Other themes derive colors from standard highlights with complete fallbacks.
+Standard highlight overrides affect semantic roles. For manual
 highlight changes outside ColorScheme, call refresh_palette(). Palette
 resolution is lazy.
 
 ThemeToolsAccent explicitly defines the interface accent independently of
-syntax. The independent themes use blue for Mocha and purple for Dracula.
+syntax. Mocha, Latte and Gruvbox Dark use blue. Dracula uses purple.
 Shared Git roles come from ThemeToolsGitAdd/Change/Delete; GitTools signs link
 to the same groups. Override those public groups in ColorScheme and
 refresh_palette() after manual edits to update subscribed UI consumers.

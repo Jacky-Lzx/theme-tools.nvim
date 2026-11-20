@@ -1,5 +1,5 @@
-return function()
-  local c = require("theme_tools.mocha.palette")
+return function(c)
+  c = c or require("theme_tools.mocha.palette")
   return {
     bg = c.base,
     fg = c.text,

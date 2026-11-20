@@ -44,17 +44,8 @@ local function render(request)
     local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
     local canvas = normal.bg
     if not canvas then
-      local palette
-      if theme.colorscheme == "theme-tools-mocha" then
-        palette = require("theme_tools.mocha.palette").base
-      elseif theme.colorscheme == "theme-tools-dracula" then
-        palette = require("theme_tools.dracula.palette").bg
-      elseif theme.colorscheme:match("^catppuccin") and package.loaded.catppuccin then
-        palette = require("catppuccin.palettes").get_palette().base
-      elseif theme.colorscheme:match("^dracula") and package.loaded.dracula then
-        palette = require("dracula").colors().bg
-      end
-      canvas = palette and tonumber(palette:sub(2), 16) or (vim.o.background == "light" and 0xf5f5f5 or 0x20202a)
+      local base = require("theme_tools.palettes").base()
+      canvas = base and tonumber(base.bg:sub(2), 16) or (vim.o.background == "light" and 0xf5f5f5 or 0x20202a)
     end
     local palette = require("theme_tools").palette()
     local sample = require("theme_tools.sample").build(palette, require("theme_tools.icons"))

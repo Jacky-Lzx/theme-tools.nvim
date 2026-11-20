@@ -9,6 +9,7 @@ Theme selection, independent color palettes and shared icon display.
 - Preview themes without changing the source editor until confirmation.
 - Remember dark/light selections and restore cancelled previews.
 - Share semantic palettes and icon providers with other plugins.
+- Load the bundled Mocha, Dracula, Gruvbox Dark and Catppuccin Latte themes offline.
 
 ## Requirements
 

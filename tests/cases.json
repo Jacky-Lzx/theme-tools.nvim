@@ -298,6 +298,26 @@
       "timeout": 90
     },
     {
+      "name": "nix_themes",
+      "suite": "unit",
+      "command": [
+        "{nvim}",
+        "--headless",
+        "-n",
+        "-u",
+        "NONE",
+        "-i",
+        "NONE",
+        "--noplugin",
+        "-l",
+        "tests/nix_themes.lua"
+      ],
+      "files": [
+        "tests/nix_themes.lua"
+      ],
+      "timeout": 90
+    },
+    {
       "name": "palette",
       "suite": "unit",
       "command": [
@@ -376,6 +396,27 @@
       ],
       "files": [
         "scripts/build_dracula.lua"
+      ],
+      "timeout": 90
+    },
+    {
+      "name": "scripts/build_nix_themes",
+      "suite": "unit",
+      "command": [
+        "{nvim}",
+        "--headless",
+        "-n",
+        "-u",
+        "NONE",
+        "-i",
+        "NONE",
+        "--noplugin",
+        "-l",
+        "scripts/build_nix_themes.lua",
+        "--check"
+      ],
+      "files": [
+        "scripts/build_nix_themes.lua"
       ],
       "timeout": 90
     },

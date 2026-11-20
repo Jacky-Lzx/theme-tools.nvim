@@ -22,6 +22,8 @@ With lazy.nvim:
     themes = {
       "theme-tools-mocha",
       "theme-tools-dracula",
+      "theme-tools-gruvbox-dark",
+      "theme-tools-latte",
       "dracula",
       "catppuccin-latte",
       "catppuccin-frappe",
@@ -52,10 +54,9 @@ use Catppuccin's detector.
 [Dracula](https://github.com/Mofiqul/dracula.nvim) follows the same download and
 lazy initialization flow, under `stdpath("data")/theme-tools/themes/dracula/`.
 Register `dracula` (or `dracula-soft`) and pass upstream setup options in `dracula`.
-Selecting upstream Dracula initializes only its source. Independent
-`theme-tools-mocha` and `theme-tools-dracula` start without loading either managed
-source. Set `dracula = false` to disable the upstream provider; the independent
-Dracula theme remains available.
+Selecting upstream Dracula initializes only its source. The four bundled
+`theme-tools-*` schemes start offline. Set `dracula = false` to disable the
+managed provider.
 
 Keep startup colorscheme selection here: a later `vim.cmd.colorscheme(...)` in
 your config would override the restored selection. See [examples/lazy.lua](../examples/lazy.lua)
@@ -108,13 +109,14 @@ Search only adds a background. `palette.bg` always supplies an opaque base for b
 Editor, sidebar, floating-window and menu backgrounds have separate roles.
 Sidebar defaults to the editor background; floats and menus follow `NormalFloat`
 and `Pmenu`. Menu borders share menu backgrounds; documentation borders use float backgrounds.
-Mocha, Catppuccin and Dracula have adapters. Other themes use standard Neovim
-highlights and complete fallback values. Adapters never initialize an inactive
-provider. Semantic roles reflect the final standard highlights, including user
+The bundled themes and loaded Catppuccin and Dracula providers have adapters.
+Other themes use standard Neovim highlights and complete fallback values.
+Semantic roles reflect the final standard highlights, including user
 `ColorScheme` overrides. Palette resolution stays lazy until a consumer needs it.
 
-`ThemeToolsAccent` separates interface emphasis from function syntax. Mocha uses
-blue and Dracula uses purple. `ThemeToolsGitAdd`, `ThemeToolsGitChange`, and
+`ThemeToolsAccent` separates interface emphasis from function syntax. Mocha,
+Latte and Gruvbox Dark use blue. Dracula uses purple.
+`ThemeToolsGitAdd`, `ThemeToolsGitChange`, and
 `ThemeToolsGitDelete` supply shared Git colors and the corresponding GitTools signs.
 
 Global overrides apply before per-colorscheme overrides:
@@ -393,8 +395,8 @@ category, then press Enter to browse it. Merely highlighting a category keeps th
 editor palette unchanged. Cancelling preserves the theme active when the
 picker opened; category selection is never saved as a theme choice.
 
-Independent Mocha and Dracula, the four Catppuccin variants, Dracula and Dracula Soft have
-built-in background metadata. Give other registered themes `background = "dark"`
+The four bundled themes, the four managed Catppuccin variants, Dracula and
+Dracula Soft have built-in background metadata. Give other registered themes `background = "dark"`
 or `"light"` to classify them. Unknown themes appear under **Unclassified** and can
 also be inspected safely in the sample. In legacy live mode, unknown themes apply
 only on Enter and empty searches retain the last preview. Set
@@ -456,6 +458,19 @@ with `transparent = false` or use the picker transparency toggle for an opaque b
   `lualine.themes.theme-tools-dracula` supports lualine's `theme = "auto"`.
 
 The original license is retained in [LICENSE.dracula](../LICENSE.dracula).
+
+### Gruvbox Dark and Catppuccin Latte
+
+`theme-tools-gruvbox-dark` uses the medium-contrast Gruvbox palette.
+`theme-tools-latte` uses the light Catppuccin Latte palette. Both reuse the
+bundled Mocha highlight definitions, with their base and ANSI colors matched to
+the terminal configuration. They load with opaque backgrounds and support the
+picker's transparency toggle, semantic palettes and lualine's `theme = "auto"`.
+Add the two IDs to `themes` if you use an explicit picker list.
+
+Edit `lua/theme_tools/gruvbox_dark/palette.lua` or
+`lua/theme_tools/latte/palette.lua` to adjust the colors, then regenerate both
+colorschemes with `nvim --headless -u NONE -l scripts/build_nix_themes.lua`.
 
 ### Validation
 
