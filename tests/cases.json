@@ -5,7 +5,10 @@
     "ui",
     "format"
   ],
-  "defaults": {},
+  "defaults": {
+    "BASE_TOOLS_PATH": "{root}/../base-tools.nvim",
+    "LUA_PATH": "$BASE_TOOLS_PATH/lua/?.lua;$BASE_TOOLS_PATH/lua/?/init.lua;;"
+  },
   "cases": [
     {
       "name": "docs",
@@ -770,6 +773,11 @@
     "tests/real_integrations.lua": "Historical lazy.nvim/lualine/barbar configuration acceptance; current owned UI consumers run in the integration suite"
   },
   "fixtures": {
+    "base-tools.nvim": {
+      "repository": "Jacky-Lzx/base-tools.nvim",
+      "revision": "f0f0ae1948ee92beabc9ea2af9786c61c1f15da6",
+      "path": "$BASE_TOOLS_PATH"
+    },
     "completion-tools.nvim": {
       "repository": "Jacky-Lzx/completion-tools.nvim",
       "revision": "1e8c04216a6952295cad5c3514da2c85e119bbe7",

@@ -353,6 +353,10 @@ function M.dispose()
 end
 
 function M.setup(opts)
+  if vim.fn.has("nvim-0.12") ~= 1 then
+    error("theme-tools.nvim requires Neovim 0.12+")
+  end
+
   assert(opts == nil or type(opts) == "table", "theme-tools.nvim: setup expects a table")
   opts = vim.deepcopy(opts or {})
   opts = opts or {}

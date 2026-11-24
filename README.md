@@ -13,7 +13,7 @@ Theme selection, independent color palettes and shared icon display.
 
 ## Requirements
 
-Neovim **0.11+**. No required plugin dependency for built-in themes and picker. Managed external themes/icons are installed explicitly.
+Neovim **0.12+** and `Jacky-Lzx/base-tools.nvim` are required. Managed external themes and icons are installed explicitly.
 
 ## Installation
 
@@ -22,6 +22,7 @@ With lazy.nvim:
 ```lua
 {
   "Jacky-Lzx/theme-tools.nvim",
+  dependencies = { "Jacky-Lzx/base-tools.nvim" },
   main = "theme_tools",
   opts = { default = "theme-tools-mocha" },
 }
