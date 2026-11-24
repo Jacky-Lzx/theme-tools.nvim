@@ -328,26 +328,41 @@ function M.commands()
       return name:sub(1, #prefix) == prefix
     end, config.providers)
   end
-  require("theme_tools.user_command").create("ThemeToolsIcons", function(args)
-    run(function()
-      if args.args == "" then
-        return M.pick()
-      end
-      return M.set(args.args)
-    end)
-  end, { nargs = "?", complete = complete, desc = "Choose icon display/provider" })
+  local definitions = {
+    {
+      "ThemeToolsIcons",
+      function(args)
+        run(function()
+          if args.args == "" then
+            return M.pick()
+          end
+          return M.set(args.args)
+        end)
+      end,
+      { nargs = "?", complete = complete, desc = "Choose icon display/provider" },
+    },
+  }
   for command, callback in pairs({ ThemeToolsIconsNext = M.next, ThemeToolsIconsPrev = M.prev }) do
-    require("theme_tools.user_command").create(command, function()
-      run(callback)
-    end, { desc = "Cycle icon providers" })
+    definitions[#definitions + 1] = {
+      command,
+      function()
+        run(callback)
+      end,
+      { desc = "Cycle icon providers" },
+    }
   end
   for command, callback in pairs({ ThemeToolsIconsInstall = M.install, ThemeToolsIconsUpdate = M.update }) do
-    require("theme_tools.user_command").create(command, function(args)
-      run(function()
-        return callback(args.args ~= "" and args.args or nil)
-      end)
-    end, { nargs = "?", complete = complete, desc = "Manage icon plugins (loaded updates activate after restart)" })
+    definitions[#definitions + 1] = {
+      command,
+      function(args)
+        run(function()
+          return callback(args.args ~= "" and args.args or nil)
+        end)
+      end,
+      { nargs = "?", complete = complete, desc = "Manage icon plugins (loaded updates activate after restart)" },
+    }
   end
+  require("theme_tools.user_command").create_many(definitions)
 end
 
 function M.resolve(opts)

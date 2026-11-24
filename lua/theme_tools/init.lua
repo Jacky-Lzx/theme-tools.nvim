@@ -284,49 +284,70 @@ end
 
 function M.commands()
   M.icons.commands()
-  require("theme_tools.user_command").create("ThemeToolsInfo", function(args)
-    require("theme_tools.info").open(args.args ~= "" and { groups = { args.args } } or nil)
-  end, {
-    nargs = "?",
-    complete = "highlight",
-    desc = "Inspect theme, icons, semantic colors and highlight links",
-  })
   local function run(callback)
     local ok, err = callback()
     if not ok and err then
       notify(err)
     end
   end
-  require("theme_tools.user_command").create("ThemeTools", function(args)
-    if args.args == "" then
-      run(M.pick)
-    else
-      run(function()
-        return M.set(args.args)
-      end)
-    end
-  end, {
-    nargs = "?",
-    desc = "Preview or apply a colorscheme",
-    complete = function(prefix)
-      return vim.tbl_filter(
-        function(name)
-          return name:sub(1, #prefix) == prefix
+
+  local definitions = {
+    {
+      "ThemeToolsInfo",
+      function(args)
+        require("theme_tools.info").open(args.args ~= "" and { groups = { args.args } } or nil)
+      end,
+      {
+        nargs = "?",
+        complete = "highlight",
+        desc = "Inspect theme, icons, semantic colors and highlight links",
+      },
+    },
+    {
+      "ThemeTools",
+      function(args)
+        if args.args == "" then
+          run(M.pick)
+        else
+          run(function()
+            return M.set(args.args)
+          end)
+        end
+      end,
+      {
+        nargs = "?",
+        desc = "Preview or apply a colorscheme",
+        complete = function(prefix)
+          return vim.tbl_filter(
+            function(name)
+              return name:sub(1, #prefix) == prefix
+            end,
+            vim.tbl_map(function(theme)
+              return theme.name
+            end, M.list())
+          )
         end,
-        vim.tbl_map(function(theme)
-          return theme.name
-        end, M.list())
-      )
-    end,
-  })
+      },
+    },
+  }
+
   for command, callback in pairs({ ThemeToolsNext = M.next, ThemeToolsPrev = M.prev }) do
-    require("theme_tools.user_command").create(command, function()
-      run(callback)
-    end, { desc = "Cycle colorschemes" })
+    definitions[#definitions + 1] = {
+      command,
+      function()
+        run(callback)
+      end,
+      { desc = "Cycle colorschemes" },
+    }
   end
-  require("theme_tools.user_command").create("ThemeToolsInstall", function()
-    run(M.install)
-  end, { desc = "Download and load configured themes" })
+  definitions[#definitions + 1] = {
+    "ThemeToolsInstall",
+    function()
+      run(M.install)
+    end,
+    { desc = "Download and load configured themes" },
+  }
+  require("theme_tools.user_command").create_many(definitions)
 end
 
 function M.dispose()
