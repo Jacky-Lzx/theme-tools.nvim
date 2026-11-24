@@ -15,8 +15,8 @@ local command = {
 }
 
 local visual = {
-  a = { fg = c.black, bg = c.pink, gui = "bold" },
-  b = { fg = c.pink, bg = bg },
+  a = { fg = c.black, bg = c.orange, gui = "bold" },
+  b = { fg = c.orange, bg = bg },
 }
 
 local inactive = {

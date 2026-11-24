@@ -5,6 +5,7 @@ return function(c)
     NormalFloat = { fg = c.fg },
     SignColumn = {},
     StatusLine = { fg = c.white },
+    UiToolsStatusVisual = { bg = c.orange, fg = c.bg, bold = true },
     TabLineFill = {},
     ThemeToolsAccent = { fg = c.purple },
     ThemeToolsGitAdd = { fg = c.green },
