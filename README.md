@@ -13,7 +13,7 @@ Theme selection, independent color palettes and shared icon display.
 
 ## Requirements
 
-Neovim **0.12+** and `Jacky-Lzx/base-tools.nvim` are required. Managed external themes and icons are installed explicitly.
+Neovim **0.12+** and `Jacky-Lzx/base-tools.nvim` 0.1.x are required. Managed external themes and icons are installed explicitly.
 
 ## Installation
 
@@ -40,6 +40,8 @@ require("theme_tools").setup({ default = "theme-tools-mocha" })
 :ThemeTools
 :ThemeToolsInfo
 ```
+
+Run `:checkhealth theme_tools` to check the installed dependency versions.
 
 ## Documentation
 
